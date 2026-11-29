@@ -20,26 +20,38 @@
 <link rel="preload" as="image" href="img/capa-s.webp" media="(max-width: 900px)">
 <link rel="preload" as="image" href="img/capa.webp" media="(min-width: 901px)">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="cinema.css">
 </head>
 <body class="is-locked">
 
-<!-- ============ INTRO / ENVELOPE ============ -->
-<div class="intro" id="intro" aria-modal="true" role="dialog" aria-label="Abrir convite">
-  <div class="intro__panel intro__panel--l"></div>
-  <div class="intro__panel intro__panel--r"></div>
+<!-- ============ ABERTURA: ENVELOPE ============ -->
+<div class="env-intro" id="intro" role="dialog" aria-modal="true" aria-label="Abrir convite">
   <canvas class="dust" id="dust-intro"></canvas>
-  <div class="intro__content">
-    <p class="eyebrow intro__eyebrow">Você recebeu um convite</p>
-    <button class="seal" id="openInvite" aria-label="Abrir convite">
-      <svg class="seal__ring" viewBox="0 0 200 200" aria-hidden="true">
-        <defs><path id="circ" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs>
-        <text><textPath href="#circ" startOffset="0" textLength="462" lengthAdjust="spacing">TOQUE PARA ABRIR · TOQUE PARA ABRIR · TOQUE PARA ABRIR · </textPath></text>
-      </svg>
-      <span class="seal__wax"><span class="seal__mono" data-cfg="monogram">J&amp;A</span></span>
-    </button>
-    <p class="intro__names script" data-cfg="names">José &amp; Antonella</p>
+  <div class="env-intro__inner">
+    <p class="eyebrow env-intro__top">Você recebeu um convite</p>
+
+    <div class="env" id="env">
+      <div class="env__back"></div>
+      <div class="env__card" id="envCard">
+        <span class="env__card-eyebrow">Save the date</span>
+        <span class="env__card-names script" data-cfg="names">José &amp; Antonella</span>
+        <span class="env__card-rule"></span>
+        <span class="env__card-date" data-cfg="dateShort">20 · 03 · 2027</span>
+        <span class="env__card-city" data-cfg="city">Tibagi - PR</span>
+      </div>
+      <div class="env__front"></div>
+      <div class="env__flap" id="envFlap"><div class="env__flap-shape"></div></div>
+      <button class="env__seal" id="openInvite" aria-label="Abrir convite">
+        <span class="env__wax"><span class="env__mono" data-cfg="monogram">J&amp;A</span></span>
+      </button>
+    </div>
+
+    <p class="env-intro__hint"><span class="env-intro__pulse"></span>Toque no selo para abrir</p>
   </div>
 </div>
+
+<!-- cursor (desktop) -->
+<div class="cursor" aria-hidden="true"><span class="cursor__dot"></span><span class="cursor__ring"></span></div>
 
 <!-- ============ TOP BAR ============ -->
 <header class="topbar" id="topbar">
@@ -60,116 +72,107 @@
 
 <main>
 
-<!-- ============ HERO ============ -->
-<section class="hero" id="inicio">
-  <div class="hero__media">
-    <picture>
-      <source media="(max-width: 900px)" srcset="img/capa-s.webp">
-      <img src="img/capa.webp" alt="José e Antonella abraçados" class="hero__img">
-    </picture>
-  </div>
-  <div class="hero__shade"></div>
-  <canvas class="dust" id="dust-hero"></canvas>
-  <div class="hero__content">
-    <span class="pill hero__pill">Save the date</span>
-    <h1 class="hero__names">
-      <span class="split" data-cfg="name1">José</span>
-      <span class="hero__amp script">&amp;</span>
-      <span class="split" data-cfg="name2">Antonella</span>
+<!-- ============ CAPA CINEMATOGRÁFICA ============ -->
+<section class="cine" id="inicio">
+  <div class="cine__stage">
+    <div class="cine__media" id="cineMedia">
+      <picture>
+        <source media="(max-width: 900px)" srcset="img/capa-s.webp">
+        <img src="img/capa.webp" alt="José e Antonella abraçados" class="cine__img" id="cineImg">
+      </picture>
+      <div class="cine__shade" id="cineShade"></div>
+    </div>
+
+    <h1 class="cine__title" aria-label="José e Antonella">
+      <span class="cine__line cine__line--1" id="cineL1"><span class="cine__word" data-cfg="name1">José</span></span>
+      <span class="cine__amp script" id="cineAmp">&amp;</span>
+      <span class="cine__line cine__line--2" id="cineL2"><span class="cine__word" data-cfg="name2">Antonella</span></span>
     </h1>
-    <p class="hero__date"><span data-cfg="dateShort">20 · 03 · 2027</span></p>
-    <p class="hero__place" data-cfg="city">Tibagi - PR</p>
+
+    <div class="cine__meta cine__meta--l" id="cineMetaL"><span>Save</span><span>the date</span></div>
+    <div class="cine__meta cine__meta--r" id="cineMetaR"><span data-cfg="dateShort">20 · 03 · 2027</span><span data-cfg="city">Tibagi - PR</span></div>
+
+    <div class="cine__final" id="cineFinal">
+      <p class="eyebrow">Vamos nos casar</p>
+      <p class="cine__final-date" data-cfg="dateShort">20 · 03 · 2027</p>
+      <p class="cine__final-place"><span data-cfg="venueName">Encontro das Águas</span> · <span data-cfg="city">Tibagi - PR</span></p>
+    </div>
+
+    <div class="cine__scroll" id="cineScroll"><span>Role</span><i></i></div>
   </div>
-  <a href="#convite" class="scroll-cue" aria-label="Rolar para baixo"><span></span></a>
 </section>
 
-<!-- ============ CONVITE ============ -->
-<section class="invite section--cream" id="convite">
-  <svg class="wave wave--top" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0,40 C240,90 480,0 720,30 C960,60 1200,10 1440,40 L1440,0 L0,0 Z"/></svg>
-  <div class="container invite__grid">
-    <div class="invite__text">
-      <p class="script script--lg reveal">Queridos família e amigos</p>
-      <p class="lead reveal" data-delay="1">Numa praia, com o vento no cabelo e o mar de testemunha, ele se ajoelhou — e ela disse <em>sim</em>.</p>
-      <p class="body reveal" data-delay="2">Agora queremos viver o próximo capítulo ao lado de quem faz parte da nossa história. Será uma alegria imensa contar com a sua presença no dia em que vamos dizer “sim” para sempre.</p>
+<!-- ============ FAIXA EM MOVIMENTO ============ -->
+<div class="ribbon" aria-hidden="true">
+  <div class="ribbon__track" id="ribbon1">
+    <span>José <em>&amp;</em> Antonella</span><span>·</span><span>20 · 03 · 2027</span><span>·</span><span>José <em>&amp;</em> Antonella</span><span>·</span><span>20 · 03 · 2027</span><span>·</span><span>José <em>&amp;</em> Antonella</span><span>·</span><span>20 · 03 · 2027</span><span>·</span>
+  </div>
+</div>
 
-      <div class="date-block reveal" data-delay="3">
+<!-- ============ CONVITE (palavra por palavra) ============ -->
+<section class="letter section--cream" id="convite">
+  <div class="container letter__grid">
+    <div class="letter__text">
+      <p class="script script--lg reveal">Queridos família e amigos,</p>
+      <p class="letter__big" id="letterBig">Numa praia, com o vento no cabelo e o mar de testemunha, ele se ajoelhou — e ela disse <em>sim</em>. Agora queremos viver o próximo capítulo ao lado de quem faz parte da nossa história.</p>
+      <p class="body letter__small reveal">Será uma alegria imensa contar com a sua presença no dia em que vamos dizer “sim” para sempre.</p>
+
+      <div class="date-block" id="dateBlock">
         <span class="date-block__side" data-cfg="month">Março</span>
         <span class="date-block__day" data-cfg="day">20</span>
         <span class="date-block__side" data-cfg="time">17:00</span>
       </div>
-      <p class="eyebrow eyebrow--dark reveal" data-delay="4"><span data-cfg="weekday">Sábado</span> · <span data-cfg="year">2027</span></p>
+      <p class="eyebrow eyebrow--dark reveal"><span data-cfg="weekday">Sábado</span> · <span data-cfg="year">2027</span></p>
     </div>
-    <figure class="arch arch--reveal">
-      <div class="arch__inner" data-speed="-0.06">
-        <img src="img/arch-s.webp" srcset="img/arch-s.webp 600w, img/arch.webp 1200w" sizes="(max-width: 900px) 80vw, 420px" alt="Ele a abraça por trás, na beira do mar" loading="lazy">
+    <figure class="letter__photo" id="letterPhoto">
+      <div class="letter__photo-inner">
+        <img src="img/arch-s.webp" srcset="img/arch-s.webp 600w, img/arch.webp 1200w" sizes="(max-width: 900px) 80vw, 440px" alt="Ele a abraça por trás, na beira do mar" loading="lazy">
       </div>
-      <figcaption class="script arch__cap">para sempre</figcaption>
+      <figcaption class="script letter__cap">para sempre</figcaption>
     </figure>
   </div>
 </section>
 
-<!-- ============ HISTÓRIA ============ -->
-<section class="story section--dark" id="historia">
-  <svg class="wave wave--top wave--cream" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0,0 L1440,0 L1440,30 C1180,80 900,10 680,40 C430,75 220,15 0,45 Z"/></svg>
-  <canvas class="dust" id="dust-story"></canvas>
-  <div class="container">
-    <header class="section-head">
-      <p class="eyebrow reveal">Nossa história</p>
-      <h2 class="display reveal" data-delay="1">Ela disse <em>sim</em></h2>
-      <p class="script script--md reveal" data-delay="2">08 de novembro de 2026</p>
-    </header>
+<!-- ============ HISTÓRIA EM CENAS ============ -->
+<section class="film" id="historia">
+  <header class="film__head container">
+    <p class="eyebrow reveal">Nossa história</p>
+    <h2 class="film__title"><span class="mask"><span class="mask__in">Ela disse</span></span> <span class="mask"><em class="mask__in">sim</em></span></h2>
+    <p class="script script--md reveal">08 de novembro de 2026</p>
+  </header>
 
-    <div class="chapters">
-      <article class="chapter">
-        <div class="chapter__media frame reveal-clip">
-          <img src="img/h1-s.webp" srcset="img/h1-s.webp 600w, img/h1.webp 1200w" sizes="(max-width: 900px) 86vw, 40vw" alt="Ela caminha pela praia com um buquê" loading="lazy" data-speed="0.05">
-        </div>
-        <div class="chapter__text">
-          <span class="chapter__num reveal">01</span>
-          <h3 class="chapter__title reveal" data-delay="1">Um dia de praia</h3>
-          <p class="body body--light reveal" data-delay="2">Um ensaio “qualquer”, ela pensou. Vestido branco, vento no cabelo e o mar ao fundo. Mal sabia ela o que estava por vir.</p>
-        </div>
-      </article>
+  <div class="film__stage" id="filmStage">
+    <div class="scene" data-i="0">
+      <div class="scene__pic"><img src="img/h1.webp" alt="Os dois abraçados na praia" loading="lazy"></div>
+      <div class="scene__shade"></div>
+      <div class="scene__text"><span class="scene__num">01</span><h3>Um dia de praia</h3><p>Um ensaio “qualquer”, ela pensou. Vestido branco, vento no cabelo e o mar ao fundo. Mal sabia ela o que estava por vir.</p></div>
+    </div>
+    <div class="scene" data-i="1">
+      <div class="scene__pic"><img src="img/h2.webp" alt="Ele se ajoelha na areia com o anel" loading="lazy"></div>
+      <div class="scene__shade"></div>
+      <div class="scene__text"><span class="scene__num">02</span><h3>Um joelho na areia</h3><p>Entre pedras e ondas, ele se ajoelhou com uma caixinha nas mãos. O vento parou por um segundo — ou foi o coração dela.</p></div>
+    </div>
+    <div class="scene" data-i="2">
+      <div class="scene__pic"><img src="img/h3.webp" alt="Ela o abraça enquanto ele ainda está ajoelhado" loading="lazy"></div>
+      <div class="scene__shade"></div>
+      <div class="scene__text"><span class="scene__num">03</span><h3>O abraço do sim</h3><p>Antes mesmo da pergunta terminar, ela já estava nos braços dele. Teve lágrima, riso e muita areia.</p></div>
+    </div>
+    <div class="scene" data-i="3">
+      <div class="scene__pic"><img src="img/h4.webp" alt="Ela sorri com as mãos no rosto mostrando o anel" loading="lazy"></div>
+      <div class="scene__shade"></div>
+      <div class="scene__text"><span class="scene__num">04</span><h3>E agora, o altar</h3><p>O anel já está no dedo. Falta só você, ali do nosso lado, no dia mais bonito das nossas vidas.</p></div>
+    </div>
 
-      <article class="chapter chapter--alt">
-        <div class="chapter__media frame frame--arch reveal-clip">
-          <img src="img/h2-s.webp" srcset="img/h2-s.webp 600w, img/h2.webp 1200w" sizes="(max-width: 900px) 86vw, 40vw" alt="Ele se ajoelha na areia com o anel" loading="lazy" data-speed="0.05">
-        </div>
-        <div class="chapter__text">
-          <span class="chapter__num reveal">02</span>
-          <h3 class="chapter__title reveal" data-delay="1">Um joelho na areia</h3>
-          <p class="body body--light reveal" data-delay="2">Entre pedras e ondas, ele se ajoelhou com uma caixinha nas mãos. O vento parou por um segundo — ou foi o coração dela.</p>
-        </div>
-      </article>
-
-      <article class="chapter">
-        <div class="chapter__media frame reveal-clip">
-          <img src="img/h3-s.webp" srcset="img/h3-s.webp 600w, img/h3.webp 1200w" sizes="(max-width: 900px) 86vw, 40vw" alt="Ela o abraça enquanto ele ainda está ajoelhado" loading="lazy" data-speed="0.05">
-        </div>
-        <div class="chapter__text">
-          <span class="chapter__num reveal">03</span>
-          <h3 class="chapter__title reveal" data-delay="1">O abraço do sim</h3>
-          <p class="body body--light reveal" data-delay="2">Antes mesmo da pergunta terminar, ela já estava nos braços dele. Teve lágrima, riso e muita areia.</p>
-        </div>
-      </article>
-
-      <article class="chapter chapter--alt">
-        <div class="chapter__media frame frame--arch reveal-clip">
-          <img src="img/h4-s.webp" srcset="img/h4-s.webp 600w, img/h4.webp 1200w" sizes="(max-width: 900px) 86vw, 40vw" alt="Ela sorri com as mãos no rosto mostrando o anel" loading="lazy" data-speed="0.05">
-        </div>
-        <div class="chapter__text">
-          <span class="chapter__num reveal">04</span>
-          <h3 class="chapter__title reveal" data-delay="1">E agora, o altar</h3>
-          <p class="body body--light reveal" data-delay="2">O anel já está no dedo. Falta só você, ali do nosso lado, no dia mais bonito das nossas vidas.</p>
-        </div>
-      </article>
+    <div class="film__hud" aria-hidden="true">
+      <span class="film__count"><b id="filmNum">01</b> / 04</span>
+      <span class="film__bar"><i id="filmBar"></i></span>
     </div>
   </div>
 </section>
 
 <!-- ============ CONTAGEM ============ -->
 <section class="countdown" id="contagem">
-  <div class="countdown__bg" data-speed="0.18">
+  <div class="countdown__bg" id="countBg">
     <picture>
       <source media="(max-width: 900px)" srcset="img/count-m.webp">
       <img src="img/count.webp" alt="" loading="lazy">
@@ -178,14 +181,14 @@
   <div class="countdown__shade"></div>
   <div class="countdown__content">
     <p class="eyebrow reveal">Faltam</p>
-    <div class="timer reveal" data-delay="1" id="timer">
+    <div class="timer reveal" id="timer">
       <div class="timer__box"><span class="timer__n" data-t="d">000</span><span class="timer__l">dias</span></div>
       <div class="timer__box"><span class="timer__n" data-t="h">00</span><span class="timer__l">horas</span></div>
       <div class="timer__box"><span class="timer__n" data-t="m">00</span><span class="timer__l">min</span></div>
       <div class="timer__box"><span class="timer__n" data-t="s">00</span><span class="timer__l">seg</span></div>
     </div>
-    <p class="script script--lg countdown__cap reveal" data-delay="2">…para o nosso “sim” no altar</p>
-    <a class="btn btn--light reveal" data-delay="3" id="addCalendar" href="#" download="casamento.ics">Salvar na agenda</a>
+    <p class="script script--lg countdown__cap reveal">…para o nosso “sim” no altar</p>
+    <a class="btn btn--light reveal" id="addCalendar" href="#" download="casamento.ics">Salvar na agenda</a>
   </div>
 </section>
 
@@ -194,25 +197,24 @@
   <div class="container container--narrow">
     <header class="section-head">
       <p class="eyebrow eyebrow--dark reveal">O grande dia</p>
-      <h2 class="display display--dark reveal" data-delay="1">Programação</h2>
+      <h2 class="display display--dark"><span class="mask"><span class="mask__in">Programação</span></span></h2>
     </header>
     <ol class="timeline" id="timeline">
       <li class="timeline__line" aria-hidden="true"><span></span></li>
-      <li class="tl reveal"><time class="tl__time">16:30</time><div><h3 class="tl__title">Recepção</h3><p class="body">Chegada dos convidados com um welcome drink.</p></div></li>
-      <li class="tl reveal"><time class="tl__time">17:00</time><div><h3 class="tl__title">Cerimônia</h3><p class="body">O momento em que trocamos alianças e votos. Por favor, seja pontual.</p></div></li>
-      <li class="tl reveal"><time class="tl__time">19:00</time><div><h3 class="tl__title">Jantar</h3><p class="body">Mesa posta para celebrar com quem a gente ama.</p></div></li>
-      <li class="tl reveal"><time class="tl__time">22:00</time><div><h3 class="tl__title">Festa</h3><p class="body">Pista aberta até os pés pedirem descanso.</p></div></li>
+      <li class="tl"><time class="tl__time">16:30</time><div><h3 class="tl__title">Recepção</h3><p class="body">Chegada dos convidados com um welcome drink.</p></div></li>
+      <li class="tl"><time class="tl__time">17:00</time><div><h3 class="tl__title">Cerimônia</h3><p class="body">O momento em que trocamos alianças e votos. Por favor, seja pontual.</p></div></li>
+      <li class="tl"><time class="tl__time">19:00</time><div><h3 class="tl__title">Jantar</h3><p class="body">Mesa posta para celebrar com quem a gente ama.</p></div></li>
+      <li class="tl"><time class="tl__time">22:00</time><div><h3 class="tl__title">Festa</h3><p class="body">Pista aberta até os pés pedirem descanso.</p></div></li>
     </ol>
   </div>
 </section>
 
 <!-- ============ LOCAL ============ -->
 <section class="venue section--dark" id="local">
-  <svg class="wave wave--top wave--cream" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0,0 L1440,0 L1440,45 C1200,10 960,70 720,40 C480,10 240,70 0,35 Z"/></svg>
   <div class="container">
     <header class="section-head">
       <p class="eyebrow reveal">Onde</p>
-      <h2 class="display reveal" data-delay="1">Local</h2>
+      <h2 class="display"><span class="mask"><span class="mask__in">Local</span></span></h2>
     </header>
     <div class="venue__grid">
       <div class="venue__card reveal">
@@ -225,7 +227,7 @@
           <a class="btn btn--ghost-light" id="wazeLink" href="#" target="_blank" rel="noopener">Waze</a>
         </div>
       </div>
-      <div class="venue__map reveal" data-delay="1">
+      <div class="venue__map reveal">
         <iframe id="mapFrame" title="Mapa do local" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
       </div>
     </div>
@@ -233,28 +235,23 @@
 </section>
 
 <!-- ============ DRESS CODE ============ -->
-<section class="dress section--ivory" id="traje">
-  <div class="container container--narrow">
-    <header class="section-head">
-      <p class="eyebrow eyebrow--dark reveal">Traje</p>
-      <h2 class="display display--dark reveal" data-delay="1">Dress code</h2>
-      <p class="script script--md script--green reveal" data-delay="2">Esporte fino</p>
-    </header>
-  </div>
+<section class="dress2 section--ivory" id="traje">
+  <p class="eyebrow eyebrow--dark reveal">Traje · Dress code</p>
+  <div class="dress2__big" id="dressBig"><span class="script">Esporte fino</span></div>
 </section>
 
 <!-- ============ GALERIA ============ -->
 <section class="gallery section--cream" id="galeria">
   <header class="section-head container">
     <p class="eyebrow eyebrow--dark reveal">Momentos</p>
-    <h2 class="display display--dark reveal" data-delay="1">Galeria</h2>
+    <h2 class="display display--dark"><span class="mask"><span class="mask__in">Galeria</span></span></h2>
   </header>
   <!-- Fotos do namoro entram aqui depois. Modelo de cada foto:
   <div class="marquee" data-dir="left"><div class="marquee__track">
     <button class="ph" data-full="img/foto.webp"><img src="img/foto-s.webp" alt="descrição" loading="lazy"></button>
   </div></div>
   -->
-  <div class="soon container reveal" data-delay="2">
+  <div class="soon container reveal">
     <div class="soon__frames" aria-hidden="true"><span></span><span></span><span></span></div>
     <p class="script script--lg">Em breve</p>
     <p class="body center">Estamos separando com carinho os momentos mais bonitos do nosso namoro para mostrar aqui.</p>
@@ -263,20 +260,19 @@
 
 <!-- ============ PRESENTES ============ -->
 <section class="gifts section--dark" id="presentes">
-  <svg class="wave wave--top wave--cream" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0,0 L1440,0 L1440,40 C1180,75 960,5 720,35 C480,65 240,10 0,40 Z"/></svg>
   <div class="container container--narrow center">
     <header class="section-head">
       <p class="eyebrow reveal">Com carinho</p>
-      <h2 class="display reveal" data-delay="1">Presentes</h2>
+      <h2 class="display"><span class="mask"><span class="mask__in">Presentes</span></span></h2>
     </header>
     <p class="body body--light reveal">A sua presença é o nosso maior presente. Mas, se quiser nos presentear, você pode contribuir com o nosso novo começo via PIX.</p>
     <div class="gift-cards">
-      <a class="gift-card reveal" data-delay="1" id="giftListLink" href="#" target="_blank" rel="noopener">
+      <a class="gift-card reveal" id="giftListLink" href="#" target="_blank" rel="noopener">
         <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="26" width="44" height="30" rx="2"/><rect x="6" y="18" width="52" height="10" rx="2"/><path d="M32 18v38M32 18c-6-10-18-8-14 0M32 18c6-10 18-8 14 0"/></svg>
         <span class="gift-card__t">Lista de presentes</span>
         <span class="gift-card__s">Ver lista →</span>
       </a>
-      <button class="gift-card reveal" data-delay="2" id="pixCopy" type="button">
+      <button class="gift-card reveal" id="pixCopy" type="button">
         <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6l26 26-26 26L6 32z"/><path d="M20 32l12-12 12 12-12 12z"/></svg>
         <span class="gift-card__t">Presente via PIX</span>
         <span class="gift-card__s"><span data-cfg="pixKey">CNPJ 60.047.807/0001-01</span></span>
@@ -289,18 +285,18 @@
 <!-- ============ RSVP ============ -->
 <section class="rsvp section--ivory" id="rsvp">
   <div class="container rsvp__grid">
-    <figure class="arch arch--tall arch--reveal">
-      <div class="arch__inner" data-speed="-0.05">
+    <figure class="letter__photo letter__photo--tall" id="rsvpPhoto">
+      <div class="letter__photo-inner">
         <img src="img/rsvp-s.webp" srcset="img/rsvp-s.webp 600w, img/rsvp.webp 1200w" sizes="(max-width: 900px) 80vw, 420px" alt="Abraço logo depois do pedido" loading="lazy">
       </div>
     </figure>
     <div class="rsvp__form-wrap">
       <header class="section-head section-head--left">
         <p class="eyebrow eyebrow--dark reveal">RSVP</p>
-        <h2 class="display display--dark reveal" data-delay="1">Confirme sua presença</h2>
-        <p class="body reveal" data-delay="2">Por favor, responda até <strong data-cfg="rsvpDeadline">20 de fevereiro de 2027</strong>. A confirmação abre direto no nosso WhatsApp.</p>
+        <h2 class="display display--dark"><span class="mask"><span class="mask__in">Confirme sua</span></span> <span class="mask"><span class="mask__in">presença</span></span></h2>
+        <p class="body reveal">Por favor, responda até <strong data-cfg="rsvpDeadline">20 de fevereiro de 2027</strong>. A confirmação abre direto no nosso WhatsApp.</p>
       </header>
-      <form class="form reveal" data-delay="3" id="rsvpForm" novalidate>
+      <form class="form reveal" id="rsvpForm" novalidate>
         <label class="field">
           <input type="text" name="nome" required placeholder=" " autocomplete="name">
           <span>Seu nome completo</span>
@@ -330,18 +326,20 @@
 </section>
 
 <!-- ============ FINAL ============ -->
-<section class="finale">
-  <div class="finale__bg" data-speed="0.15">
-    <picture>
-      <source media="(max-width: 900px)" srcset="img/final-s.webp">
-      <img src="img/final.webp" alt="Testa com testa na praia" loading="lazy">
-    </picture>
-  </div>
-  <div class="finale__shade"></div>
-  <div class="finale__content">
-    <p class="script script--xl reveal">Esperamos por você!</p>
-    <p class="finale__names reveal" data-delay="1" data-cfg="names">José &amp; Antonella</p>
-    <p class="eyebrow reveal" data-delay="2" data-cfg="dateShort">20 · 03 · 2027</p>
+<section class="outro" id="final">
+  <div class="outro__stage">
+    <div class="outro__media" id="outroMedia">
+      <picture>
+        <source media="(max-width: 900px)" srcset="img/final-s.webp">
+        <img src="img/final.webp" alt="Testa com testa na praia" loading="lazy">
+      </picture>
+      <div class="outro__shade"></div>
+    </div>
+    <div class="outro__content" id="outroContent">
+      <p class="script outro__script">Esperamos por você!</p>
+      <p class="outro__names"><span data-cfg="name1">José</span> <em>&amp;</em> <span data-cfg="name2">Antonella</span></p>
+      <p class="eyebrow" data-cfg="dateShort">20 · 03 · 2027</p>
+    </div>
   </div>
 </section>
 </main>
@@ -360,6 +358,10 @@
 <div class="toast" id="toast" role="status"></div>
 
 <script src="config.js"></script>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
 <script src="script.js"></script>
+<script src="cinema.js"></script>
 </body>
 </html>
