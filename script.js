@@ -35,8 +35,6 @@
   const q = encodeURIComponent(C.mapsQuery || ll);
   $("#mapsLink").href = C.mapsUrl || `https://www.google.com/maps/search/?api=1&query=${q}`;
   $("#wazeLink").href = `https://waze.com/ul?ll=${ll}&navigate=yes`;
-  if (C.giftListUrl) $("#giftListLink").href = C.giftListUrl;
-  else { $("#giftListLink").remove(); $(".gift-cards").classList.add("gift-cards--single"); }
   const mapFrame = $("#mapFrame");
   // load map only when near viewport
   new IntersectionObserver((es, o) => {
@@ -102,16 +100,6 @@
     toast.textContent = msg; toast.classList.add("is-show");
     clearTimeout(toastT); toastT = setTimeout(() => toast.classList.remove("is-show"), 2600);
   };
-  $("#pixCopy").addEventListener("click", async () => {
-    try { await navigator.clipboard.writeText(C.pixKey); }
-    catch {
-      const ta = document.createElement("textarea"); ta.value = C.pixKey; document.body.appendChild(ta);
-      ta.select(); document.execCommand("copy"); ta.remove();
-    }
-    $("#pixLabel").textContent = "Chave copiada ✓";
-    showToast("Chave PIX copiada. Obrigado pelo carinho!");
-    setTimeout(() => ($("#pixLabel").textContent = "Copiar chave"), 3000);
-  });
 
   /* ---------- 11. RSVP → WhatsApp ---------- */
   const form = $("#rsvpForm"), guestsRow = $("#guestsRow");
