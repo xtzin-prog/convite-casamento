@@ -29,5 +29,5 @@ window.CONFIG = {
   giftListUrl: "",        // link da lista de presentes (vazio = o cartão some)
 
   // Música de fundo (opcional): coloque um arquivo .mp3 na pasta e escreva o nome, ex: "musica.mp3"
-  music: ""
+  music: "musica.mp3"
 };
