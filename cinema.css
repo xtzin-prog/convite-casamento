@@ -249,3 +249,7 @@ html{scroll-behavior:auto}
 .dress2__note strong{font-weight:500;color:var(--wine-800)}
 .dress2__dot{width:16px;height:16px;border-radius:50%;background:#fff;border:1px solid rgba(43,22,29,.35);position:relative;flex:none}
 .dress2__dot::after{content:"";position:absolute;left:50%;top:50%;width:22px;height:1px;background:var(--wine-700);transform:translate(-50%,-50%) rotate(-45deg)}
+
+/* camada de detalhes da capa */
+.cine__ui{position:absolute;inset:0;z-index:4;pointer-events:none}
+.cine__ampwrap{position:absolute;inset:0;transform-origin:50% 50%}

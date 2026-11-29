@@ -124,10 +124,10 @@
   /* =========================================================
      ABERTURA
      ========================================================= */
-  let heroPlayed = false;
+  let heroPlayed = false, heroTl = null;
   const heroIntro = () => {
-    if (heroPlayed) return; heroPlayed = true;
-    const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
+    if (heroPlayed) return heroTl; heroPlayed = true;
+    const tl = (heroTl = gsap.timeline({ defaults: { ease: "expo.out" } }));
     tl.to("#cineMedia", { ...ARCH(), duration: 2.2, ease: "expo.inOut" })
       .to("#cineImg", { scale: 1.12, xPercent: SHIFT(), duration: 2.6, ease: "power2.out" }, 0)
       .to(".cine__word", { yPercent: 0, duration: 1.6, stagger: .18 }, .9)
@@ -174,7 +174,17 @@
      ========================================================= */
   mm.add({ all: "(min-width: 0px)" }, () => {
     const tl = gsap.timeline({
-      scrollTrigger: { trigger: ".cine", start: "top top", end: "+=170%", pin: true, scrub: 1, anticipatePin: 1, invalidateOnRefresh: true },
+      scrollTrigger: {
+        trigger: ".cine", start: "top top", end: "+=170%", pin: true, scrub: 1, anticipatePin: 1, invalidateOnRefresh: true,
+        // se a pessoa rolar antes da entrada da capa acabar, a entrada termina na hora
+        // (senão ela continuaria animando por cima da rolagem)
+        onUpdate: (self) => {
+          if (heroTl && heroTl.progress() < 1 && self.progress > 0) {
+            heroTl.progress(1);
+            self.animation.render(self.animation.time(), false, true);
+          }
+        },
+      },
       defaults: { ease: "none" },
     });
     const fn = (f) => ({ width: () => f().width, height: () => f().height, top: () => f().top, borderRadius: () => f().borderRadius });
@@ -182,8 +192,8 @@
       .fromTo("#cineImg", { scale: 1.12, xPercent: SHIFT() }, { scale: 1, xPercent: -50, duration: 1, immediateRender: false }, 0)
       .to("#cineL1", { xPercent: -55, opacity: 0, duration: .8 }, 0)
       .to("#cineL2", { xPercent: 55, opacity: 0, duration: .8 }, 0)
-      .to("#cineAmp", { scale: 3, opacity: 0, duration: .55 }, 0)
-      .to(["#cineMetaL", "#cineMetaR", "#cineScroll"], { opacity: 0, duration: .25 }, 0)
+      .to("#cineAmpWrap", { scale: 3, duration: .55 }, 0)
+      .to("#cineUi", { autoAlpha: 0, duration: .3 }, 0)
       .to("#cineShade", { opacity: 1, duration: .45 }, .6)
       .fromTo("#cineFinal", { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: .4 }, .8)
       .to({}, { duration: .25 });

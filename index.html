@@ -19,8 +19,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/capa-e-s.webp" media="(max-width: 900px)">
 <link rel="preload" as="image" href="img/capa-e.webp" media="(min-width: 901px)">
-<link rel="stylesheet" href="styles.css?v=6">
-<link rel="stylesheet" href="cinema.css?v=6">
+<link rel="stylesheet" href="styles.css?v=8">
+<link rel="stylesheet" href="cinema.css?v=8">
 </head>
 <body class="is-locked">
 
@@ -85,20 +85,22 @@
 
     <h1 class="cine__title" aria-label="José e Antonella">
       <span class="cine__line cine__line--1" id="cineL1"><span class="cine__word" data-cfg="name1">José</span></span>
-      <span class="cine__amp script" id="cineAmp">&amp;</span>
       <span class="cine__line cine__line--2" id="cineL2"><span class="cine__word" data-cfg="name2">Antonella</span></span>
     </h1>
 
-    <div class="cine__meta cine__meta--l" id="cineMetaL"><span>Save</span><span>the date</span></div>
-    <div class="cine__meta cine__meta--r" id="cineMetaR"><span data-cfg="dateShort">20 · 03 · 2027</span><span data-cfg="city">Tibagi - PR</span></div>
+    <!-- detalhes da capa: a entrada anima os itens, a rolagem apaga o grupo inteiro -->
+    <div class="cine__ui" id="cineUi" aria-hidden="true">
+      <div class="cine__ampwrap" id="cineAmpWrap"><span class="cine__amp script" id="cineAmp">&amp;</span></div>
+      <div class="cine__meta cine__meta--l" id="cineMetaL"><span>Save</span><span>the date</span></div>
+      <div class="cine__meta cine__meta--r" id="cineMetaR"><span data-cfg="dateShort">20 · 03 · 2027</span><span data-cfg="city">Tibagi - PR</span></div>
+      <div class="cine__scroll" id="cineScroll"><span>Role</span><i></i></div>
+    </div>
 
     <div class="cine__final" id="cineFinal">
       <p class="eyebrow">Vamos nos casar</p>
       <p class="cine__final-date" data-cfg="dateShort">20 · 03 · 2027</p>
       <p class="cine__final-place"><span data-cfg="venueName">Encontro das Águas</span> · <span data-cfg="city">Tibagi - PR</span></p>
     </div>
-
-    <div class="cine__scroll" id="cineScroll"><span>Role</span><i></i></div>
   </div>
 </section>
 
@@ -201,7 +203,7 @@
     </header>
     <ol class="timeline" id="timeline">
       <li class="timeline__line" aria-hidden="true"><span></span></li>
-      <li class="tl"><time class="tl__time">16:30</time><div><h3 class="tl__title">Recepção</h3><p class="body">Chegada dos convidados com um welcome drink.</p></div></li>
+      <li class="tl"><time class="tl__time">16:30</time><div><h3 class="tl__title">Recepção</h3><p class="body">Chegada dos convidados.</p></div></li>
       <li class="tl"><time class="tl__time">17:00</time><div><h3 class="tl__title">Cerimônia</h3><p class="body">O momento em que trocamos alianças e votos. Por favor, seja pontual.</p></div></li>
       <li class="tl"><time class="tl__time">19:00</time><div><h3 class="tl__title">Jantar</h3><p class="body">Mesa posta para celebrar com quem a gente ama.</p></div></li>
       <li class="tl"><time class="tl__time">21:00</time><div><h3 class="tl__title">Festa</h3><p class="body">Pista aberta até os pés pedirem descanso.</p></div></li>
@@ -239,24 +241,6 @@
   <p class="eyebrow eyebrow--dark reveal">Traje · Dress code</p>
   <div class="dress2__big" id="dressBig"><span class="script">Esporte fino</span></div>
   <p class="dress2__note reveal"><span class="dress2__dot" aria-hidden="true"></span>Deixe o <strong>branco</strong> somente para a noiva</p>
-</section>
-
-<!-- ============ GALERIA ============ -->
-<section class="gallery section--cream" id="galeria">
-  <header class="section-head container">
-    <p class="eyebrow eyebrow--dark reveal">Momentos</p>
-    <h2 class="display display--dark"><span class="mask"><span class="mask__in">Galeria</span></span></h2>
-  </header>
-  <!-- Fotos do namoro entram aqui depois. Modelo de cada foto:
-  <div class="marquee" data-dir="left"><div class="marquee__track">
-    <button class="ph" data-full="img/foto.webp"><img src="img/foto-s.webp" alt="descrição" loading="lazy"></button>
-  </div></div>
-  -->
-  <div class="soon container reveal">
-    <div class="soon__frames" aria-hidden="true"><span></span><span></span><span></span></div>
-    <p class="script script--lg">Em breve</p>
-    <p class="body center">Estamos separando com carinho os momentos mais bonitos do nosso namoro para mostrar aqui.</p>
-  </div>
 </section>
 
 <!-- ============ RSVP ============ -->
@@ -346,11 +330,11 @@
 <!-- Toast -->
 <div class="toast" id="toast" role="status"></div>
 
-<script src="config.js?v=6"></script>
+<script src="config.js?v=8"></script>
 <script src="vendor/gsap.min.js"></script>
 <script src="vendor/ScrollTrigger.min.js"></script>
 <script src="vendor/lenis.min.js"></script>
-<script src="script.js?v=6"></script>
-<script src="cinema.js?v=6"></script>
+<script src="script.js?v=8"></script>
+<script src="cinema.js?v=8"></script>
 </body>
 </html>
