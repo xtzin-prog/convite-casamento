@@ -172,6 +172,7 @@ html{scroll-behavior:auto}
 
 /* contagem — o GSAP move o fundo */
 .countdown__bg{inset:-12% 0}
+.countdown__bg img{object-position:50% 14% !important}
 
 /* =========================================================
    DRESS CODE GIGANTE
