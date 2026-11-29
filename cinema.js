@@ -100,14 +100,21 @@
   /* =========================================================
      ESTADOS INICIAIS
      ========================================================= */
+  /* A capa é uma "janela" em arco que muda de tamanho (largura/altura/cantos),
+     com a foto fixa no centro da tela. Funciona igual no Safari do iPhone,
+     onde animar clip-path arredondado quebra. */
+  const stage = $(".cine__stage");
+  const W = () => stage.clientWidth, H = () => stage.clientHeight;
+  const box = (w, h, top, r) => ({ width: w, height: h, top, borderRadius: `${r}px ${r}px ${Math.min(12, r)}px ${Math.min(12, r)}px` });
   const ARCH = () => isMobile()
-    ? "inset(25% 17% 21% 17% round 999px 999px 12px 12px)"
-    : "inset(15% 37% 13% 37% round 999px 999px 12px 12px)";
-  const SHIFT = () => (isMobile() ? 0 : -9);
-  const FULL = "inset(0% 0% 0% 0% round 0px 0px 0px 0px)";
-  const DOT = "inset(50% 50% 50% 50% round 999px 999px 12px 12px)";
+    ? box(W() * .66, H() * .54, H() * .52, W() * .33)
+    : box(W() * .26, H() * .72, H() * .51, W() * .13);
+  const FULL = () => box(W(), H(), H() / 2, 0);
+  const DOT = () => box(W() * .04, H() * .05, H() / 2, W() * .02);
+  const SHIFT = () => (isMobile() ? -50 : -59); // xPercent da foto (centralizada = -50)
 
-  gsap.set("#cineMedia", { clipPath: DOT });
+  gsap.set("#cineMedia", DOT());
+  gsap.set("#cineImg", { xPercent: -50, yPercent: -50, scale: 1.25 });
   gsap.set(".cine__word", { yPercent: 115 });
   gsap.set("#cineAmp", { scale: .4, opacity: 0, rotate: -15 });
   gsap.set(["#cineMetaL", "#cineMetaR"], { opacity: 0, y: 20 });
@@ -121,7 +128,7 @@
   const heroIntro = () => {
     if (heroPlayed) return; heroPlayed = true;
     const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
-    tl.to("#cineMedia", { clipPath: ARCH(), duration: 2.2, ease: "expo.inOut" })
+    tl.to("#cineMedia", { ...ARCH(), duration: 2.2, ease: "expo.inOut" })
       .to("#cineImg", { scale: 1.12, xPercent: SHIFT(), duration: 2.6, ease: "power2.out" }, 0)
       .to(".cine__word", { yPercent: 0, duration: 1.6, stagger: .18 }, .9)
       .to("#cineAmp", { scale: 1, opacity: 1, rotate: 0, duration: 1.6 }, 1.4)
@@ -167,11 +174,12 @@
      ========================================================= */
   mm.add({ all: "(min-width: 0px)" }, () => {
     const tl = gsap.timeline({
-      scrollTrigger: { trigger: ".cine", start: "top top", end: "+=170%", pin: true, scrub: 1, anticipatePin: 1 },
+      scrollTrigger: { trigger: ".cine", start: "top top", end: "+=170%", pin: true, scrub: 1, anticipatePin: 1, invalidateOnRefresh: true },
       defaults: { ease: "none" },
     });
-    tl.fromTo("#cineMedia", { clipPath: ARCH }, { clipPath: FULL, duration: 1, immediateRender: false }, 0)
-      .fromTo("#cineImg", { scale: 1.12, xPercent: SHIFT }, { scale: 1, xPercent: 0, duration: 1, immediateRender: false }, 0)
+    const fn = (f) => ({ width: () => f().width, height: () => f().height, top: () => f().top, borderRadius: () => f().borderRadius });
+    tl.fromTo("#cineMedia", fn(ARCH), { ...fn(FULL), duration: 1, immediateRender: false }, 0)
+      .fromTo("#cineImg", { scale: 1.12, xPercent: SHIFT() }, { scale: 1, xPercent: -50, duration: 1, immediateRender: false }, 0)
       .to("#cineL1", { xPercent: -55, opacity: 0, duration: .8 }, 0)
       .to("#cineL2", { xPercent: 55, opacity: 0, duration: .8 }, 0)
       .to("#cineAmp", { scale: 3, opacity: 0, duration: .55 }, 0)
@@ -232,8 +240,8 @@
   // fotos em arco: abrem como cortina + paralaxe
   $$(".letter__photo").forEach((fig) => {
     const inner = $(".letter__photo-inner", fig), img = $("img", fig);
-    gsap.fromTo(inner, { clipPath: "inset(100% 0% 0% 0% round 999px 999px 8px 8px)" }, {
-      clipPath: "inset(0% 0% 0% 0% round 999px 999px 8px 8px)", duration: 1.8, ease: "expo.inOut",
+    gsap.fromTo(inner, { clipPath: "inset(100% 0% 0% 0%)" }, {
+      clipPath: "inset(0% 0% 0% 0%)", duration: 1.8, ease: "expo.inOut",
       scrollTrigger: { trigger: fig, start: "top 80%" },
     });
     gsap.fromTo(img, { yPercent: -12, scale: 1.15 }, {
