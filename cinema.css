@@ -205,3 +205,38 @@ html{scroll-behavior:auto}
   .outro__media{clip-path:none}
   .outro__content{opacity:1}
 }
+
+/* =========================================================
+   RSVP — lista de pessoas
+   ========================================================= */
+.people{display:grid;gap:12px;padding:6px 0 4px;overflow:hidden;transition:opacity .4s}
+.people.is-hidden{display:none}
+.people__title{margin:0;font-family:var(--f-display);font-size:1.45rem;color:var(--wine-800)}
+.people__hint{margin:-4px 0 0;font-size:.9rem;color:var(--muted)}
+.people__example{border:1px dashed rgba(195,164,110,.7);border-radius:12px;padding:12px 16px;background:rgba(195,164,110,.07)}
+.people__example-t{display:block;font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.people__example ol{margin:0;padding-left:1.3em;columns:2;column-gap:20px;font-size:.92rem;color:var(--ink)}
+.people__example li{break-inside:avoid;padding:1px 0}
+.people__example em,.person__me em{font-style:italic;color:var(--muted)}
+@media (max-width:420px){.people__example ol{columns:1}}
+.people__list{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:8px}
+.person{display:grid;grid-template-columns:30px 1fr auto;align-items:center;gap:8px;
+  padding:6px 6px 6px 8px;border:1px solid rgba(43,22,29,.14);border-radius:12px;background:#fff}
+.person--new{grid-template-columns:30px minmax(0,1.2fr) minmax(0,1fr) 36px}
+.person__n{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:.75rem;background:var(--wine-800);color:var(--ivory)}
+.person__me{padding:8px 4px;font-size:.98rem}
+.person input{width:100%;min-width:0;font:inherit;font-size:.95rem;color:var(--ink);border:0;border-bottom:1px solid rgba(43,22,29,.2);background:transparent;padding:8px 2px;outline:none;border-radius:0}
+.person input:focus{border-color:var(--wine-700)}
+.person input.is-invalid{border-color:#a5493a}
+.person__del{width:34px;height:34px;border-radius:50%;font-size:1.2rem;color:var(--wine-700);transition:background .3s}
+.person__del:hover{background:rgba(122,39,64,.08)}
+@media (max-width:480px){
+  .person--new{grid-template-columns:30px 1fr 36px;row-gap:0}
+  .person--new .person__rel{grid-column:2}
+  .person--new .person__del{grid-row:1 / span 2;grid-column:3}
+}
+.people__add{justify-self:start;display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;
+  border:1px solid var(--wine-700);color:var(--wine-800);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;transition:background .3s,color .3s}
+.people__add span{font-size:1.1rem;line-height:1}
+.people__add:hover{background:var(--wine-800);color:var(--ivory)}
+.people__add[disabled]{opacity:.4;pointer-events:none}

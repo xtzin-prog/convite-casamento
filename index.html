@@ -19,8 +19,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/capa-e-s.webp" media="(max-width: 900px)">
 <link rel="preload" as="image" href="img/capa-e.webp" media="(min-width: 901px)">
-<link rel="stylesheet" href="styles.css?v=3">
-<link rel="stylesheet" href="cinema.css?v=3">
+<link rel="stylesheet" href="styles.css?v=4">
+<link rel="stylesheet" href="cinema.css?v=4">
 </head>
 <body class="is-locked">
 
@@ -204,7 +204,7 @@
       <li class="tl"><time class="tl__time">16:30</time><div><h3 class="tl__title">Recepção</h3><p class="body">Chegada dos convidados com um welcome drink.</p></div></li>
       <li class="tl"><time class="tl__time">17:00</time><div><h3 class="tl__title">Cerimônia</h3><p class="body">O momento em que trocamos alianças e votos. Por favor, seja pontual.</p></div></li>
       <li class="tl"><time class="tl__time">19:00</time><div><h3 class="tl__title">Jantar</h3><p class="body">Mesa posta para celebrar com quem a gente ama.</p></div></li>
-      <li class="tl"><time class="tl__time">22:00</time><div><h3 class="tl__title">Festa</h3><p class="body">Pista aberta até os pés pedirem descanso.</p></div></li>
+      <li class="tl"><time class="tl__time">21:00</time><div><h3 class="tl__title">Festa</h3><p class="body">Pista aberta até os pés pedirem descanso.</p></div></li>
     </ol>
   </div>
 </section>
@@ -306,13 +306,25 @@
           <label><input type="radio" name="vai" value="sim" checked><span>Vou com certeza!</span></label>
           <label><input type="radio" name="vai" value="nao"><span>Infelizmente não poderei</span></label>
         </fieldset>
-        <div class="field-row" id="guestsRow">
-          <span class="field-row__label">Quantas pessoas (contando você)?</span>
-          <div class="stepper">
-            <button type="button" data-step="-1" aria-label="Menos">−</button>
-            <output name="qtd" id="qtd">1</output>
-            <button type="button" data-step="1" aria-label="Mais">+</button>
+        <div class="people" id="guestsRow">
+          <p class="people__title">Quem vai com você?</p>
+          <p class="people__hint">Cadastre cada pessoa que foi convidada junto com você e o que ela é sua.</p>
+          <div class="people__example" aria-label="Exemplo de preenchimento">
+            <span class="people__example-t">Exemplo</span>
+            <ol>
+              <li>José <em>(eu)</em></li>
+              <li>Antonella <em>(minha noiva)</em></li>
+              <li>Pedro <em>(meu filho)</em></li>
+              <li>Laura <em>(minha filha)</em></li>
+            </ol>
           </div>
+          <ol class="people__list" id="peopleList">
+            <li class="person person--me">
+              <span class="person__n">1</span>
+              <span class="person__me"><span id="meName">Você</span> <em>(eu)</em></span>
+            </li>
+          </ol>
+          <button type="button" class="people__add" id="addPerson"><span>+</span> Adicionar pessoa</button>
         </div>
         <label class="field">
           <textarea name="msg" rows="3" placeholder=" "></textarea>
@@ -357,11 +369,11 @@
 <!-- Toast -->
 <div class="toast" id="toast" role="status"></div>
 
-<script src="config.js?v=3"></script>
+<script src="config.js?v=4"></script>
 <script src="vendor/gsap.min.js"></script>
 <script src="vendor/ScrollTrigger.min.js"></script>
 <script src="vendor/lenis.min.js"></script>
-<script src="script.js?v=3"></script>
-<script src="cinema.js?v=3"></script>
+<script src="script.js?v=4"></script>
+<script src="cinema.js?v=4"></script>
 </body>
 </html>

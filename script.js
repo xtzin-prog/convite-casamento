@@ -114,28 +114,69 @@
   });
 
   /* ---------- 11. RSVP → WhatsApp ---------- */
-  const form = $("#rsvpForm"), qtd = $("#qtd"), guestsRow = $("#guestsRow");
-  let count = 1;
-  $$(".stepper button").forEach((b) => b.addEventListener("click", () => {
-    count = Math.min(10, Math.max(1, count + Number(b.dataset.step)));
-    qtd.textContent = count;
-  }));
+  const form = $("#rsvpForm"), guestsRow = $("#guestsRow");
+  const list = $("#peopleList"), addBtn = $("#addPerson"), meName = $("#meName");
+  const MAX = 12;
+
+  // a primeira linha da lista mostra o nome digitado
+  form.nome.addEventListener("input", () => {
+    meName.textContent = form.nome.value.trim() || "Você";
+  });
+
+  const renumber = () => {
+    $$(".person", list).forEach((li, i) => ($(".person__n", li).textContent = i + 1));
+    addBtn.disabled = $$(".person", list).length >= MAX;
+  };
+  const addPerson = () => {
+    if ($$(".person", list).length >= MAX) return;
+    const li = document.createElement("li");
+    li.className = "person person--new";
+    li.innerHTML = `<span class="person__n"></span>
+      <input class="person__name" type="text" placeholder="Nome" aria-label="Nome da pessoa" autocomplete="off">
+      <input class="person__rel" type="text" placeholder="O que é sua? Ex.: minha filha" aria-label="Parentesco" autocomplete="off">
+      <button type="button" class="person__del" aria-label="Remover pessoa">×</button>`;
+    $(".person__del", li).addEventListener("click", () => { list.removeChild(li); renumber(); });
+    list.appendChild(li);
+    renumber();
+    if (window.gsap) gsap.from(li, { opacity: 0, y: 14, duration: .45, ease: "power3.out" });
+    $(".person__name", li).focus();
+  };
+  addBtn.addEventListener("click", addPerson);
+
   $$('input[name="vai"]').forEach((r) => r.addEventListener("change", () => {
     guestsRow.classList.toggle("is-hidden", form.vai.value === "nao");
+    if (window.ScrollTrigger) ScrollTrigger.refresh();
   }));
+
   form.addEventListener("submit", (e) => {
     e.preventDefault();
+    const err = $("#formError");
     const nome = form.nome.value.trim();
     const field = form.nome.closest(".field");
+    $$(".person input.is-invalid", list).forEach((i) => i.classList.remove("is-invalid"));
     if (nome.length < 2) {
-      field.classList.add("is-invalid"); $("#formError").textContent = "Por favor, escreva seu nome.";
+      field.classList.add("is-invalid"); err.textContent = "Por favor, escreva seu nome.";
       form.nome.focus(); return;
     }
-    field.classList.remove("is-invalid"); $("#formError").textContent = "";
+    field.classList.remove("is-invalid");
     const vai = form.vai.value === "sim";
+    const people = [{ name: nome, rel: "eu" }];
+    if (vai) {
+      for (const li of $$(".person--new", list)) {
+        const n = $(".person__name", li).value.trim(), r = $(".person__rel", li).value.trim();
+        if (!n && !r) continue; // linha vazia: ignora
+        if (n.length < 2) {
+          $(".person__name", li).classList.add("is-invalid"); $(".person__name", li).focus();
+          err.textContent = "Escreva o nome de todas as pessoas (ou remova a linha com ×)."; return;
+        }
+        people.push({ name: n, rel: r });
+      }
+    }
+    err.textContent = "";
     const msg = form.msg.value.trim();
+    const lines = people.map((p, i) => `${i + 1}. ${p.name}${p.rel ? ` (${p.rel})` : ""}`).join("\n");
     let text = vai
-      ? `Olá, ${C.name1} e ${C.name2}! 💍\nConfirmo minha presença no casamento.\n\n👤 Nome: ${nome}\n👥 Pessoas: ${count}`
+      ? `Olá, ${C.name1} e ${C.name2}! 💍\nConfirmo presença no casamento.\n\n👥 Vamos em ${people.length} ${people.length === 1 ? "pessoa" : "pessoas"}:\n${lines}`
       : `Olá, ${C.name1} e ${C.name2}!\nInfelizmente não poderei comparecer ao casamento. 💚\n\n👤 Nome: ${nome}`;
     if (msg) text += `\n\n💌 Recado: ${msg}`;
     window.open(`https://wa.me/${C.whatsapp}?text=${encodeURIComponent(text)}`, "_blank");
