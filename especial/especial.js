@@ -31,8 +31,8 @@
 
   /* ---------- música (mesma do site) ---------- */
   let audio = null; const musicBtn = $("#music");
-  if (C.music) {
-    audio = new Audio("../" + C.music); audio.loop = true; audio.volume = .55; musicBtn.hidden = false;
+  if (true) {
+    audio = new Audio("musica-padrinhos.mp3"); audio.loop = true; audio.volume = .55; musicBtn.hidden = false;
     musicBtn.addEventListener("click", () => {
       if (audio.paused) { audio.play(); musicBtn.classList.remove("is-paused"); } else { audio.pause(); musicBtn.classList.add("is-paused"); }
     });
