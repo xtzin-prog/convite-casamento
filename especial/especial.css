@@ -1,0 +1,49 @@
+/* Página especial dos padrinhos — complementa styles.css + cinema.css */
+.sp{background:var(--ivory)}
+.env__card-names{font-size:clamp(1.5rem,6.2vw,2.2rem)}
+
+/* ---------- convite ---------- */
+.sp-hero{padding:calc(var(--section-y) * .7) var(--pad) calc(var(--section-y) * .6);background:var(--cream)}
+.sp-hero__inner{max-width:1060px;margin:0 auto;display:grid;gap:clamp(48px,7vw,90px);align-items:center;text-align:center}
+@media (min-width:900px){.sp-hero__inner{grid-template-columns:.8fr 1.2fr;text-align:left}}
+.sp-hero__photo{width:min(380px,70vw)}
+.sp-lead{font-family:var(--f-serif);font-size:clamp(1.3rem,3.6vw,1.7rem);color:var(--wine-800);margin:.2rem 0 .4rem}
+.sp-title{margin:0;font-family:var(--f-script);font-weight:400;color:var(--wine-800);line-height:.95;
+  font-size:clamp(3.6rem,13vw,6.4rem);display:flex;flex-direction:column;align-items:center}
+.sp-title em{font-style:normal;color:var(--gold);font-size:.42em;line-height:1;margin:.05em 0}
+@media (min-width:900px){.sp-title{align-items:flex-start}.sp-title em{margin-left:1.4em}}
+.sp-body{margin:1.4rem auto 0}
+@media (min-width:900px){.sp-body{margin-left:0}}
+.sp-date{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:1.8rem;color:var(--wine-800)}
+@media (min-width:900px){.sp-date{justify-content:flex-start}}
+.sp-date span{font-size:.7rem;letter-spacing:.28em;text-transform:uppercase;color:var(--muted)}
+.sp-date b{font-family:var(--f-display);font-weight:400;font-size:clamp(1.4rem,4.5vw,1.9rem);letter-spacing:.12em;
+  padding:.25em .7em;border-top:1px solid var(--sand);border-bottom:1px solid var(--sand)}
+.sp-place{margin:.9rem 0 0;font-size:.72rem;letter-spacing:.26em;text-transform:uppercase;color:var(--wine-500)}
+
+/* ---------- contribuição ---------- */
+.sp-gift{background:var(--wine-800);padding:clamp(70px,10vw,120px) var(--pad);position:relative;overflow:hidden}
+.sp-gift::before{content:"";position:absolute;inset:-40%;background:radial-gradient(closest-side,rgba(220,199,158,.16),transparent);pointer-events:none}
+.sp-gift__card{position:relative;max-width:620px;margin:0 auto;text-align:center;color:var(--ivory);
+  padding:clamp(36px,6vw,60px) clamp(24px,5vw,56px);border:1px solid rgba(195,164,110,.45);border-radius:6px}
+.sp-gift__card::after{content:"";position:absolute;inset:8px;border:1px solid rgba(195,164,110,.18);border-radius:4px;pointer-events:none}
+.sp-gift__icon{width:44px;height:44px;fill:none;stroke:var(--gold);stroke-width:1.5;margin:0 auto 1rem;display:block}
+.sp-gift__text{font-family:var(--f-serif);font-size:clamp(1.25rem,3.4vw,1.55rem);line-height:1.4;margin:.4rem 0 1rem}
+.sp-gift__note{margin:0;font-size:.95rem;color:rgba(251,246,243,.75)}
+.sp-gift__note strong{color:var(--gold-soft);font-weight:500}
+
+/* ---------- confirmação ---------- */
+.sp-rsvp{padding:clamp(80px,11vw,130px) var(--pad);background:var(--ivory)}
+.sp-rsvp__inner{max-width:560px;margin:0 auto;text-align:center}
+.sp-rsvp .display{font-size:clamp(2.2rem,7vw,3.6rem);margin-bottom:1.8rem}
+.sp-form{text-align:left;margin:0 auto}
+.sp-link{display:inline-block;margin-top:2.2rem;font-size:.74rem;letter-spacing:.24em;text-transform:uppercase;color:var(--wine-700);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:3px}
+
+/* entrada dos elementos (GSAP anima; sem JS fica visível) */
+.has-gsap .sp-in{opacity:0}
+@media (max-width:480px){
+  .sp-date{gap:8px}
+  .sp-date span{letter-spacing:.16em;font-size:.62rem}
+  .sp-date b{font-size:1.25rem;letter-spacing:.08em;padding:.25em .45em}
+  .sp-place{letter-spacing:.14em;font-size:.64rem}
+}
