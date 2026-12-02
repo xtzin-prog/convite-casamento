@@ -26,7 +26,8 @@ window.CONFIG = {
 
   pixKey: "60047807000101",                 // chave PIX (o que é copiado)
   pixDisplay: "CNPJ 60.047.807/0001-01",     // como a chave aparece no site
-  giftListUrl: "",        // (seção de presentes removida do site)
+  pixDeadline: "19 de março de 2027",       // até quando enviar o PIX de presente
+  giftListUrl: "",        // (não usado)
 
   // Música de fundo (opcional): coloque um arquivo .mp3 na pasta e escreva o nome, ex: "musica.mp3"
   music: "musica.mp3"

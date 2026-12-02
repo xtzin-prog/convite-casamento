@@ -22,7 +22,7 @@
     dateShort: `${dd} · ${mm} · ${yyyy}`,
     day: dd, month: months[monthIdx], year: yyyy, weekday: weekdays[wd],
     time: `${hh}:${mi}`, city: C.city, venueName: C.venueName, venueAddress: C.venueAddress,
-    rsvpDeadline: C.rsvpDeadline, pixKey: C.pixDisplay || C.pixKey,
+    rsvpDeadline: C.rsvpDeadline, pixKey: C.pixDisplay || C.pixKey, pixDeadline: C.pixDeadline,
   };
   $$("[data-cfg]").forEach((el) => {
     const v = values[el.dataset.cfg];
@@ -100,6 +100,23 @@
     toast.textContent = msg; toast.classList.add("is-show");
     clearTimeout(toastT); toastT = setTimeout(() => toast.classList.remove("is-show"), 2600);
   };
+
+  /* ---------- Presente: copiar PIX + enviar comprovante ---------- */
+  const pixBtn = $("#pixCopy");
+  if (pixBtn) {
+    pixBtn.addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(C.pixKey); }
+      catch {
+        const ta = document.createElement("textarea"); ta.value = C.pixKey; document.body.appendChild(ta);
+        ta.select(); document.execCommand("copy"); document.body.removeChild(ta);
+      }
+      $("#pixLabel").textContent = "Chave copiada ✓";
+      showToast("Chave PIX copiada. Obrigado pelo carinho!");
+      setTimeout(() => ($("#pixLabel").textContent = "Copiar chave"), 3000);
+    });
+    const recText = `Olá, ${C.name1} e ${C.name2}! 💍\nFiz o PIX de presente para vocês. Segue o comprovante:`;
+    $("#pixReceipt").href = `https://wa.me/${C.whatsapp}?text=${encodeURIComponent(recText)}`;
+  }
 
   /* ---------- 11. RSVP → WhatsApp ---------- */
   const form = $("#rsvpForm"), guestsRow = $("#guestsRow");

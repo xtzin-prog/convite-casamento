@@ -253,3 +253,11 @@ html{scroll-behavior:auto}
 /* camada de detalhes da capa */
 .cine__ui{position:absolute;inset:0;z-index:4;pointer-events:none}
 .cine__ampwrap{position:absolute;inset:0;transform-origin:50% 50%}
+
+/* passos do PIX */
+.gifts .gift-cards{margin-top:2.2rem}
+.pix-steps{list-style:none;padding:0;margin:2rem auto 2.2rem;display:grid;gap:12px;max-width:430px;text-align:left}
+.pix-steps li{display:flex;align-items:center;gap:14px;color:rgba(251,246,243,.85);font-size:.98rem}
+.pix-steps b{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(195,164,110,.7);
+  color:var(--gold-soft);font-family:var(--f-display);font-weight:400;font-size:.95rem}
+.pix-steps strong{color:var(--gold-soft);font-weight:500}
